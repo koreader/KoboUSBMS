@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-09-28 20:36+0200\n"
-"PO-Revision-Date: 2026-10-30 20:51+0000\n"
-"Last-Translator: Daniel Wiik <dwiik@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-12 06:03+0000\n"
+"Last-Translator: Jonatan Nyberg <nickwick@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/koreader/"
 "kobousbms/sv/>\n"
 "Language: sv\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: usbms.c:1367
 msgid "USB Mass Storage"
@@ -29,6 +29,8 @@ msgid ""
 " Please disable USBNet manually!\n"
 "Press the power button to exit."
 msgstr ""
+" Inaktivera USBNet manuellt!\n"
+"Avsluta med strömknappen."
 
 #. @translators: First unicode codepoint is an icon, leave it as-is.
 #: usbms.c:1436
@@ -36,6 +38,8 @@ msgid ""
 " Please disable USBSerial manually!\n"
 "Press the power button to exit."
 msgstr ""
+" Inaktivera USBSerial manuellt!\n"
+"Avsluta med strömknappen."
 
 #. @translators: First unicode codepoint is an icon, leave it as-is.
 #: usbms.c:1468 usbms.c:1488
@@ -43,6 +47,8 @@ msgid ""
 " Please disable your custom USB gadget manually!\n"
 "Press the power button to exit."
 msgstr ""
+" Inaktivera din anpassade USB-funktion manuellt!\n"
+"Avsluta med strömknappen."
 
 #. @translators: First unicode codepoint is an icon, leave it as-is.
 #: usbms.c:1508
@@ -50,35 +56,37 @@ msgid ""
 " Please take the device out of the PowerCover!\n"
 "Press the power button to exit."
 msgstr ""
+" Ta ut läsplattan ur PowerCover-fodralet!\n"
+"Avsluta med strömknappen."
 
 #. @translators: First unicode codepoint is an icon, leave it as-is.
 #: usbms.c:1543
 msgid " Filesystem is busy! Offending processes:"
-msgstr ""
+msgstr " Processer som använder filsystemet:"
 
 #. @translators: First unicode codepoint is an icon, leave it as-is. fuser is a program name, leave it as-is.
 #: usbms.c:1578
 msgid " The fuser script failed!"
-msgstr ""
+msgstr " fuser-skriptet misslyckades!"
 
 #. @translators: First unicode codepoint is an icon, leave it as-is.
 #: usbms.c:1588
 msgid " Could not run the fuser script!"
-msgstr ""
+msgstr " Det gick inte att starta fuser-skriptet!"
 
 #: usbms.c:1594
 msgid "Press the power button to exit."
-msgstr ""
+msgstr "Avsluta med strömknappen."
 
 #. @translators: First unicode codepoint is an icon, leave it as-is.
 #: usbms.c:1657 usbms.c:1780
 msgid " The device will shut down in 90 sec."
-msgstr ""
+msgstr " Enheten stängs av om 90 sekunder."
 
 #. @translators: First unicode codepoint is an icon, leave it as-is.
 #: usbms.c:1662 usbms.c:1785
 msgid " KOReader will now restart…"
-msgstr ""
+msgstr " KOReader startar nu om…"
 
 #. @translators: First unicode codepoint is an icon, leave it as-is.
 #: usbms.c:1704
@@ -86,6 +94,8 @@ msgid ""
 " Gave up after 30 sec.\n"
 "The device will shut down in 90 sec."
 msgstr ""
+" Avbröt väntan efter 30 sekunder.\n"
+"Läsplattan stängs av om 90 sekunder."
 
 #. @translators: First unicode codepoint is an icon, leave it as-is.
 #: usbms.c:1709
@@ -93,12 +103,16 @@ msgid ""
 " Gave up after 30 sec.\n"
 "KOReader will now restart…"
 msgstr ""
+" Avbröt väntan efter 30 sekunder.\n"
+"KOReader startar nu om…"
 
 #: usbms.c:1732
 msgid ""
 "Waiting to be plugged in…\n"
 "Or, press the power button to exit."
 msgstr ""
+"Väntar på USB-anslutning…\n"
+"Avsluta med strömknappen."
 
 #. @translators: First unicode codepoint is an icon, leave it as-is.
 #: usbms.c:1809
@@ -106,6 +120,8 @@ msgid ""
 " The device was plugged into a plain power source, not a USB host!\n"
 "The device will shut down in 90 sec."
 msgstr ""
+" Anslutningen gav bara ström. Ingen USB-värd hittades!\n"
+"Läsplattan stängs av om 90 sekunder."
 
 #. @translators: First unicode codepoint is an icon, leave it as-is.
 #: usbms.c:1814
@@ -113,6 +129,8 @@ msgid ""
 " The device was plugged into a plain power source, not a USB host!\n"
 "KOReader will now restart…"
 msgstr ""
+" Anslutningen gav bara ström. Ingen USB-värd hittades!\n"
+"KOReader startar nu om…"
 
 #. @translators: First unicode codepoint is an icon, leave it as-is.
 #: usbms.c:1906
@@ -120,6 +138,8 @@ msgid ""
 " Gave up after 60 sec.\n"
 "The device will shut down in 90 sec."
 msgstr ""
+" Avbröt väntan efter 60 sekunder.\n"
+"Läsplattan stängs av om 90 sekunder."
 
 #. @translators: First unicode codepoint is an icon, leave it as-is.
 #: usbms.c:1911
@@ -127,6 +147,8 @@ msgid ""
 " Gave up after 60 sec.\n"
 "KOReader will now restart…"
 msgstr ""
+" Avbröt väntan efter 60 sekunder.\n"
+"KOReader startar nu om…"
 
 #. @translators: First unicode codepoint is an icon, leave it as-is.
 #: usbms.c:2048
@@ -134,6 +156,8 @@ msgid ""
 " The device is plugged into a plain power source, not a USB host!\n"
 "The device will shut down in 90 sec."
 msgstr ""
+" Anslutningen ger bara ström. Ingen USB-värd är ansluten!\n"
+"Läsplattan stängs av om 90 sekunder."
 
 #. @translators: First unicode codepoint is an icon, leave it as-is.
 #: usbms.c:2053
@@ -141,10 +165,12 @@ msgid ""
 " The device is plugged into a plain power source, not a USB host!\n"
 "KOReader will now restart…"
 msgstr ""
+" Anslutningen ger bara ström. Ingen USB-värd är ansluten!\n"
+"KOReader startar nu om…"
 
 #: usbms.c:2074
 msgid "Starting USBMS session…"
-msgstr ""
+msgstr "Startar USB-masslagring…"
 
 #. @translators: First unicode codepoint is an icon, leave it as-is.
 #: usbms.c:2106
@@ -152,12 +178,16 @@ msgid ""
 " Could not start the USBMS session!\n"
 "The device will shut down in 90 sec."
 msgstr ""
+" Det gick inte att starta USB-masslagringen!\n"
+"Läsplattan stängs av om 90 sekunder."
 
 #: usbms.c:2124
 msgid ""
 "USBMS session in progress.\n"
 "Please eject your device safely before unplugging it."
 msgstr ""
+"USB-masslagring är aktiv.\n"
+"Mata ut läsplattan på datorn innan du drar ur USB-kabeln."
 
 #. @translators: First unicode codepoint is an icon, leave it as-is.
 #: usbms.c:2241
@@ -165,10 +195,12 @@ msgid ""
 " Could not detect an unplug event!\n"
 "The device will shut down in 90 sec."
 msgstr ""
+" Det gick inte att avgöra om USB-kabeln kopplats från!\n"
+"Läsplattan stängs av om 90 sekunder."
 
 #: usbms.c:2251
 msgid "Ending USBMS session…"
-msgstr ""
+msgstr "Avslutar USB-masslagringen…"
 
 #. @translators: First Unicode codepoint is an icon, leave it as-is.
 #: usbms.c:2276
@@ -176,9 +208,13 @@ msgid ""
 " Could not end the USBMS session!\n"
 "The device will shut down in 90 sec."
 msgstr ""
+" Det gick inte att avsluta USB-masslagringen!\n"
+"Läsplattan stängs av om 90 sekunder."
 
 #: usbms.c:2416
 msgid ""
 "Done!\n"
 "KOReader will now restart…"
 msgstr ""
+"Klart!\n"
+"KOReader startar nu om…"
