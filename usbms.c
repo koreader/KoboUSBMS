@@ -1569,19 +1569,24 @@ int
 				print_icon(mount_points[i].id == PARTITION_INTERNAL ? "\U000f02ca" : "\U000f07dc", &ctx);
 
 				// Start a little bit higher than usual to leave us some room…
-				ctx.fbink_cfg.row       = -16;
-				ctx.msg_cfg.margins.top = (short int) -(ctx.fbink_state.font_h * 16U);
-				rc = print_msg(    // @translators: First unicode codepoint is an icon, leave it as-is.
-				    _("\uf071 Filesystem is busy! Offending processes:"),
-				    &ctx);
+				ctx.fbink_cfg.row          = -16;
+				ctx.msg_cfg.margins.top    = (short int) -(ctx.fbink_state.font_h * 16U);
+				ctx.msg_cfg.margins.bottom = (short int) -ctx.countdown_cfg.margins.top;
+				const FBInkOTConfig busy_area   = ctx.msg_cfg;
+				const char*         exit_prompt = _("Press the power button to exit.");
+				// Keep the prompt above the list, even when the process output fills the available space.
+				rc = print_msg(exit_prompt, &ctx);
 
-				// And now, switch to a smaller font size when consuming the script's output…
-				ctx.msg_cfg.padding              = HORI_PADDING;
-				const unsigned short int size_px = ctx.msg_cfg.size_px;
-				ctx.msg_cfg.size_px              = ctx.fbink_state.font_h;
-				ctx.msg_cfg.margins.top          = (short int) rc;
-				// Drop the bottom margin to allow stomping over the status bar…
-				ctx.msg_cfg.margins.bottom       = 0;
+				// Use the smaller font for the process list and its heading.
+				ctx.msg_cfg.padding = HORI_PADDING;
+				ctx.msg_cfg.size_px = ctx.fbink_state.font_h;
+				if (rc > 0) {
+					ctx.msg_cfg.margins.top = (short int) rc;
+					rc = print_msg(    // @translators: First unicode codepoint is an icon, leave it as-is.
+					    _("\uf071 Filesystem is busy! Offending processes:"),
+					    &ctx);
+				}
+				ctx.msg_cfg.no_truncation = true;
 
 				LOG(LOG_WARNING, "Listing all offending processes…");
 				snprintf(resource_path,
@@ -1589,41 +1594,34 @@ int
 					 "%s/scripts/fuser-check.sh '%s'",
 					 abs_pwd,
 					 mount_points[i].mountpoint);
-				FILE* f = popen(resource_path, "re");
+				const char* script_error = NULL;
+				FILE*       f            = popen(resource_path, "re");
 				if (f) {
 					char line[PIPE_BUF];
 					while (fgets(line, sizeof(line), f)) {
-						rc                      = print_msg(line, &ctx);
-						ctx.msg_cfg.margins.top = (short int) rc;
+						if (rc > 0) {
+							ctx.msg_cfg.margins.top = (short int) rc;
+							rc = print_msg(line, &ctx);
+						}
 					}
-
-					// Back to normal :)
-					ctx.msg_cfg.size_px = size_px;
 
 					rc = pclose(f);
 					if (rc != EXIT_SUCCESS) {
-						// Hu oh… Print a giant warning, and abort.
 						LOG(LOG_CRIT, "The fuser script failed (%d)!", rc);
-						print_icon("\uf06a", &ctx);
-						rc = print_msg(
-						    // @translators: First unicode codepoint is an icon, leave it as-is. fuser is a program name, leave it as-is.
-						    _("\uf071 The fuser script failed!"),
-						    &ctx);
-						ctx.msg_cfg.margins.top = (short int) rc;
+						// @translators: First unicode codepoint is an icon, leave it as-is. fuser is a program name, leave it as-is.
+						script_error = _("\uf071 The fuser script failed!");
 					}
 				} else {
-					// Hu oh… Print a giant warning, and abort.
 					LOG(LOG_CRIT, "Could not run fuser script!");
-					print_icon("\uf06a", &ctx);
-					rc = print_msg(
-					    // @translators: First unicode codepoint is an icon, leave it as-is.
-					    _("\uf071 Could not run the fuser script!"),
-					    &ctx);
-					ctx.msg_cfg.margins.top = (short int) rc;
+					// @translators: First unicode codepoint is an icon, leave it as-is.
+					script_error = _("\uf071 Could not run the fuser script!");
 				}
-
-				// We can still exit safely at that point
-				print_msg(_("Press the power button to exit."), &ctx);
+				ctx.msg_cfg = busy_area;
+				if (script_error) {
+					print_icon("\uf06a", &ctx);
+					fbink_printf(
+					    ctx.fbfd, &ctx.msg_cfg, &ctx.fbink_cfg, NULL, "%s\n%s", script_error, exit_prompt);
+				}
 				need_early_abort = true;
 				break;
 			} else {
