@@ -1137,13 +1137,36 @@ int
 
 	// And setup the sysfs paths & usb check based on the device…
 	if (ctx.fbink_state.is_mtk) {
-		BATT_CAP_SYSFS     = MTK_BATT_CAP_SYSFS;
-		CHARGER_TYPE_SYSFS = MTK_CHARGER_TYPE_SYSFS;
+		// NOTE: FW 6.x renamed the bd71827_bat power_supply to battery,
+		//       so check which one we've actually got instead of assuming bd71827_bat.
+		if (access(MTK_BATT_CAP_SYSFS, F_OK) == 0) {
+			BATT_CAP_SYSFS    = MTK_BATT_CAP_SYSFS;
+			BATT_STATUS_SYSFS = MTK_BATT_STATUS_SYSFS;
+			LOG(LOG_INFO, "Using the bd71827_bat power supply for battery status");
+		} else if (access(SUNXI_BATT_CAP_SYSFS, F_OK) == 0) {
+			BATT_CAP_SYSFS    = SUNXI_BATT_CAP_SYSFS;
+			BATT_STATUS_SYSFS = SUNXI_BATT_STATUS_SYSFS;
+			LOG(LOG_INFO, "Using the battery power supply for battery status (FW 6.x)");
+		} else {
+			// Keep the legacy paths: the sysfs warnings later on will make the issue obvious in the logs.
+			BATT_CAP_SYSFS    = MTK_BATT_CAP_SYSFS;
+			BATT_STATUS_SYSFS = MTK_BATT_STATUS_SYSFS;
+			LOG(LOG_WARNING, "Could not find a known battery power supply in sysfs!");
+		}
+
+		// The charger_type devattr presumably follows the same rename; otherwise, try the standard ac psy.
+		// If none of these exist, the check below will simply disable charger type detection.
+		if (access(MTK_CHARGER_TYPE_SYSFS, F_OK) == 0) {
+			CHARGER_TYPE_SYSFS = MTK_CHARGER_TYPE_SYSFS;
+		} else if (access(MTK_FW6_CHARGER_TYPE_SYSFS, F_OK) == 0) {
+			CHARGER_TYPE_SYSFS = MTK_FW6_CHARGER_TYPE_SYSFS;
+		} else {
+			CHARGER_TYPE_SYSFS = STD_CHARGER_TYPE_SYSFS;
+		}
 
 		// The CM_USB_Plug_IN ioctl still doesn't look at the right power supplies...
 		// NOTE: And will actually crash the kernel if you attempt it!
-		BATT_STATUS_SYSFS = MTK_BATT_STATUS_SYSFS;
-		fxpIsUSBPlugged   = &sysfs_is_usb_plugged;
+		fxpIsUSBPlugged = &sysfs_is_usb_plugged;
 		LOG(LOG_INFO, "Using the MTK battery status sysfs entry to handle cable sensing");
 	} else if (ctx.fbink_state.is_sunxi) {
 		BATT_CAP_SYSFS     = SUNXI_BATT_CAP_SYSFS;
