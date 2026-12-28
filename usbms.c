@@ -1154,7 +1154,10 @@ int
 			LOG(LOG_WARNING, "Could not find a known battery power supply in sysfs!");
 		}
 
-		// The charger_type devattr presumably follows the same rename; otherwise, try the standard ac psy.
+		// NOTE: charger_type is a custom attribute that bd71827-power attaches to the battery psy's own device
+		//       (c.f., the sysfs_create_group on pwr->bat->dev.kobj in bd71827_power_probe @ drivers/power/supply/bd71827-power.c),
+		//       so it follows the psy rename.
+		// The ac/device fallback is speculative: with this driver, that's the bd71827-power platform device, which has no charger_type.
 		// If none of these exist, the check below will simply disable charger type detection.
 		if (access(MTK_CHARGER_TYPE_SYSFS, F_OK) == 0) {
 			CHARGER_TYPE_SYSFS = MTK_CHARGER_TYPE_SYSFS;
